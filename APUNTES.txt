@@ -1,0 +1,6 @@
+FOR LOGIN
+-python-multipart
+
+ENCRYPT
+-bycrypt
+-passlib -> CryptContext
