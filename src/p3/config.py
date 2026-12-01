@@ -10,6 +10,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise RuntimeError("Set DATABASE_URL in the environment or project .env file.")
 
+DATABASE_URL_TEST = os.getenv("DATABASE_URL_TEST")
+
 
 def get_secret_key() -> str:
     secret_key = os.getenv("SECRET_KEY")

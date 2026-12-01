@@ -114,6 +114,7 @@ Set the connection string and a private JWT signing key in `.env`:
 
 ```dotenv
 DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/python
+DATABASE_URL_TEST=postgresql://USERNAME:PASSWORD@localhost:5432/python_test
 SECRET_KEY=your-generated-random-secret
 ```
 
@@ -123,7 +124,7 @@ Generate a signing key with:
 uv run python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Keep `.env` private; it is ignored by Git. Use the `DATABASE_URL` name exactly as shown. Generate a different signing key for each environment.
+Keep `.env` private; it is ignored by Git. Use a separate, disposable database for `DATABASE_URL_TEST`; tests create tables in that database. Never point it at production. Generate a different signing key for each environment.
 
 ### 5. Apply migrations
 
